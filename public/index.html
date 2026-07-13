@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Redline — resume × job description</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+</head>
+<body>
+  <div id="redline-root">
+    <h2 class="sr-only">Redline: upload or paste a resume and job description to get a fit score, skill-gap tags, and rewrite suggestions.</h2>
+
+    <div class="rl-header">
+      <h1>Redline</h1>
+      <span class="rl-kicker">resume × job description</span>
+    </div>
+    <p class="rl-sub">
+      Upload a resume and job description — PDF, Word, or plain text — or paste directly. Get marked up like an editor would.
+    </p>
+
+    <div class="rl-grid">
+      <div>
+        <div class="label">Resume</div>
+        <div class="upzone" id="rl-zone-resume">
+          <div class="rl-drop-hint">Drop a .pdf, .docx, or .txt file, or click to browse</div>
+          <input type="file" id="rl-file-resume" accept=".pdf,.docx,.txt" style="display:none;" />
+          <div class="filename" id="rl-filename-resume"></div>
+        </div>
+        <textarea id="rl-text-resume" placeholder="…or paste resume text here"></textarea>
+      </div>
+      <div>
+        <div class="label">Job description</div>
+        <div class="upzone" id="rl-zone-jd">
+          <div class="rl-drop-hint">Drop a .pdf, .docx, or .txt file, or click to browse</div>
+          <input type="file" id="rl-file-jd" accept=".pdf,.docx,.txt" style="display:none;" />
+          <div class="filename" id="rl-filename-jd"></div>
+        </div>
+        <textarea id="rl-text-jd" placeholder="…or paste job description text here"></textarea>
+      </div>
+    </div>
+
+    <div class="rl-controls">
+      <button class="primary" id="rl-analyze" disabled>Analyze fit</button>
+      <button class="ghost" id="rl-sample">Load sample</button>
+      <span id="rl-status" class="rl-status"></span>
+    </div>
+
+    <div id="rl-results"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
