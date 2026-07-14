@@ -13,7 +13,6 @@ app.use(express.static(path.join(__dirname, "public")));
 const SYSTEM_PROMPT =
   'You are a precise, honest resume-to-job-description fit analyzer. Compare the resume against the job description. Return ONLY valid JSON, no markdown fences, no preamble, matching exactly this schema: {"score": <integer 0-100>, "verdict": "<one short sentence, plain, honest>", "matched": [<max 6 short strings>], "partial": [<max 5 short strings>], "missing": [<max 6 short strings>], "suggestions": [{"original": "<short excerpt or gap, under 12 words>", "rewritten": "<specific rewrite or addition, under 25 words>", "reason": "<why this helps, under 14 words>"}]} Give at most 4 suggestions, the most impactful ones. Be honest about seniority gaps, do not inflate the score. Keep every string concise. If the resume or job description text looks garbled or incomplete (e.g. from imperfect file extraction), still do your best and mention it briefly in verdict.';
 
-// Simple in-memory rate limit: max 20 requests per minute per IP
 const hits = new Map();
 function rateLimited(ip) {
   const now = Date.now();
@@ -47,7 +46,6 @@ app.post("/api/analyze", async (req, res) => {
     });
   }
 
-  // Cap what we forward, mirroring the client-side cap
   const MAX_CHARS = 20000;
   const resumeText = resume.slice(0, MAX_CHARS);
   const jdText = jd.slice(0, MAX_CHARS);
@@ -80,7 +78,6 @@ app.post("/api/analyze", async (req, res) => {
       const message = (data && data.error && data.error.message) || "Groq API error";
       return res.status(response.status).json({ error: message });
     }
-    // Normalize to the { content: [{ text }] } shape the frontend expects
     const text = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || "";
     return res.json({ content: [{ type: "text", text }] });
   } catch (err) {
@@ -99,7 +96,7 @@ app.get("/api/health", (req, res) => {
 
 app.listen(PORT, () => {
   console.log(`Redline running at http://localhost:${PORT}`);
-  if (!process.env.ANTHROPIC_API_KEY) {
-    console.warn("Warning: ANTHROPIC_API_KEY is not set. Copy .env.example to .env and add your key.");
+  if (!process.env.GROQ_API_KEY) {
+    console.warn("Warning: GROQ_API_KEY is not set. Copy .env.example to .env and add your key.");
   }
 });
